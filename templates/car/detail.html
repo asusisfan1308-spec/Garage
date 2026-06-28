@@ -1,0 +1,306 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+.container{
+    width:92%;
+    max-width:900px;
+    margin:70px auto;
+}
+
+.hero{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.title{
+    font-size:60px;
+    font-weight:800;
+    letter-spacing:-2px;
+
+    background:linear-gradient(
+    135deg,
+    #ffffff,
+    #cbd5e1);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.subtitle{
+    color:#94a3b8;
+    margin-top:10px;
+}
+
+.book-card{
+    background:rgba(17,24,39,.9);
+
+    border:1px solid rgba(255,255,255,.06);
+
+    border-radius:28px;
+
+    overflow:hidden;
+
+    backdrop-filter:blur(12px);
+
+    box-shadow:
+    0 20px 50px rgba(0,0,0,.35);
+}
+
+.book-header{
+    padding:40px;
+
+    background:
+    linear-gradient(
+    135deg,
+    rgba(99,102,241,.2),
+    rgba(20,184,166,.2));
+
+    border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.book-id{
+    display:inline-block;
+
+    padding:8px 16px;
+
+    border-radius:999px;
+
+    background:rgba(99,102,241,.15);
+
+    color:#a5b4fc;
+
+    font-size:13px;
+}
+
+.book-title{
+    margin-top:18px;
+
+    font-size:42px;
+    font-weight:800;
+
+    color:white;
+}
+
+/* Стили для адаптивного контейнера картинки автомобиля */
+.car-image-wrapper {
+    width: 100%;
+    max-height: 450px;
+    margin-bottom: 35px;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, .06);
+    background: #0b1220;
+}
+
+.car-detail-image {
+    width: 100%;
+    height: 100%;
+    max-height: 450px;
+    object-fit: cover;
+}
+
+.no-image-placeholder {
+    width: 100%;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.book-body{
+    padding:40px;
+}
+
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.info-card{
+    background:#0b1220;
+
+    border:1px solid rgba(255,255,255,.06);
+
+    border-radius:18px;
+
+    padding:20px;
+}
+
+.info-label{
+    color:#64748b;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+.info-value{
+    color:white;
+    margin-top:8px;
+    font-size:18px;
+    font-weight:600;
+}
+
+.actions{
+    display:flex;
+    gap:12px;
+    margin-top:35px;
+}
+
+.btn{
+    text-decoration:none;
+
+    padding:14px 24px;
+
+    border-radius:14px;
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.btn-back{
+    background:rgba(255,255,255,.05);
+    color:#cbd5e1;
+}
+
+.btn-edit{
+    background:
+    linear-gradient(
+    135deg,
+    #6366f1,
+    #4f46e5);
+
+    color:white;
+}
+
+.btn-delete{
+    background:rgba(239,68,68,.1);
+    border:1px solid rgba(239,68,68,.2);
+    color:#f87171;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+@media(max-width:768px){
+
+    .title{
+        font-size:42px;
+    }
+
+    .book-title{
+        font-size:30px;
+    }
+
+    .actions{
+        flex-direction:column;
+    }
+
+    .car-image-wrapper {
+        max-height: 300px;
+    }
+}
+</style>
+
+<div class="container">
+
+    <div class="hero">
+        <h1 class="title">Car Details</h1>
+        <p class="subtitle">
+            Complete information about this vehicle
+        </p>
+    </div>
+
+    <div class="book-card">
+
+        <div class="book-header">
+
+            <span class="book-id">
+                Car #{{ car.id }}
+            </span>
+
+            <h2 class="book-title">
+                {{ car.brand }} {{ car.model }}
+            </h2>
+
+        </div>
+
+        <div class="book-body">
+
+            <!-- ДОБАВЛЕННЫЙ БЛОК: Вывод фотографии машины -->
+            <div class="car-image-wrapper">
+                {% if car.image %}
+                    <img src="{{ car.image.url }}" alt="{{ car.brand }} {{ car.model }}" class="car-detail-image">
+                {% else %}
+                    <div class="no-image-placeholder">
+                        No Image Available
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="info-grid">
+
+                <div class="info-card">
+                    <div class="info-label">Brand</div>
+                    <div class="info-value">{{ car.brand }}</div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-label">Model</div>
+                    <div class="info-value">{{ car.model }}</div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-label">Year</div>
+                    <div class="info-value">{{ car.year }}</div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-label">Color</div>
+                    <div class="info-value">{{ car.color }}</div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-label">Price</div>
+                    <div class="info-value">${{ car.price }}</div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-label">Mileage</div>
+                    <div class="info-value">{{ car.mileage }} km</div>
+                </div>
+
+            </div>
+
+            <div class="actions">
+
+                <a href="{% url 'car-list' %}" class="btn btn-back">
+                    ← Back
+                </a>
+
+                <a href="{% url 'update-car' car.pk %}" class="btn btn-edit">
+                    Edit
+                </a>
+
+                <a href="{% url 'delete-car' car.pk %}" class="btn btn-delete">
+                    Delete
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

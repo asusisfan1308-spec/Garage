@@ -1,0 +1,273 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{
+    --bg:#0f172a;
+    --card:#111827;
+    --text:#f8fafc;
+    --muted:#94a3b8;
+    --accent:#6366f1;
+    --accent2:#14b8a6;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+.bg-grid{
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size:40px 40px;
+}
+
+.bg-blur{
+    position:fixed;
+    width:600px;
+    height:600px;
+    background:
+    radial-gradient(circle,
+    rgba(99,102,241,.15),
+    transparent 70%);
+    top:-150px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:-1;
+}
+
+.container{
+    width:92%;
+    max-width:800px;
+    margin:70px auto;
+}
+
+.hero{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.title{
+    font-size:60px;
+    font-weight:800;
+    letter-spacing:-2px;
+    background:
+    linear-gradient(
+    135deg,
+    #ffffff,
+    #cbd5e1);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.subtitle{
+    margin-top:12px;
+    color:var(--muted);
+}
+
+.form-card{
+    background:rgba(17,24,39,.9);
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:28px;
+    padding:40px;
+    backdrop-filter:blur(12px);
+    box-shadow:0 20px 50px rgba(0,0,0,.35);
+}
+
+.form-group{
+    margin-bottom:24px;
+}
+
+label{
+    display:block;
+    margin-bottom:10px;
+    color:#cbd5e1;
+    font-size:14px;
+    font-weight:600;
+}
+
+input{
+    width:100%;
+    padding:16px 18px;
+    background:#0b1220;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;
+    color:white;
+    font-size:15px;
+    transition:.3s;
+}
+
+input:focus{
+    outline:none;
+    border-color:var(--accent);
+    box-shadow:0 0 0 4px rgba(99,102,241,.15);
+}
+
+/* Стилизация кнопки выбора файла */
+input[type="file"] {
+    padding:12px 14px;
+    cursor: pointer;
+}
+
+input[type="file"]::file-selector-button {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-right: 12px;
+    transition: .2s;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.actions{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    margin-top:30px;
+}
+
+.btn{
+    border:none;
+    cursor:pointer;
+    padding:14px 24px;
+    border-radius:14px;
+    font-size:15px;
+    font-weight:600;
+    transition:.3s;
+    text-align:center;
+}
+
+.btn-create{
+    background:
+    linear-gradient(
+    135deg,
+    #6366f1,
+    #4f46e5);
+    color:white;
+}
+
+.btn-create:hover{
+    transform:translateY(-2px);
+}
+
+.btn-cancel{
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:rgba(255,255,255,.05);
+    color:#cbd5e1;
+    padding:14px 24px;
+    border-radius:14px;
+    font-size:15px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-cancel:hover{
+    background:rgba(255,255,255,.08);
+    color:white;
+}
+
+@media(max-width:768px){
+    .title{
+        font-size:42px;
+    }
+    .form-card{
+        padding:25px;
+    }
+    .actions{
+        flex-direction:column;
+    }
+}
+</style>
+
+<div class="bg-grid"></div>
+<div class="bg-blur"></div>
+
+<div class="container">
+
+    <div class="hero">
+        <h1 class="title">Add New Car</h1>
+        <p class="subtitle">
+            Enter the vehicle specifications to add it to your fleet
+        </p>
+    </div>
+
+    <div class="form-card">
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="brand">Brand</label>
+                <input type="text" name="brand" id="brand" placeholder="e.g. Chevrolet, BMW" required>
+            </div>
+
+            <div class="form-group">
+                <label for="model">Model</label>
+                <input type="text" name="model" id="model" placeholder="e.g. Malibu, X5" required>
+            </div>
+
+            <div class="form-group">
+                <label for="year">Year</label>
+                <input type="number" name="year" id="year" placeholder="e.g. 2024" min="1900" max="2027" required>
+            </div>
+
+            <div class="form-group">
+                <label for="color">Color</label>
+                <input type="text" name="color" id="color" placeholder="e.g. Black, White" required>
+            </div>
+
+            <div class="form-group">
+                <label for="price">Price ($)</label>
+                <input type="number" name="price" id="price" placeholder="e.g. 25000" step="0.01" min="0" required>
+            </div>
+
+            <div class="form-group">
+                <label for="mileage">Mileage (km)</label>
+                <input type="number" name="mileage" id="mileage" placeholder="e.g. 15000" min="0" required>
+            </div>
+
+            <div class="form-group">
+                <label for="image">Vehicle Image</label>
+                <input type="file" name="image" id="image" accept="image/*">
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="btn btn-create">
+                    Add Car
+                </button>
+
+                <a href="javascript:history.back()" class="btn-cancel">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

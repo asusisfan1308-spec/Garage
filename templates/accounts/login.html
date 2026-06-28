@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    /* Контейнер для центрирования карточки */
+    .auth-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 70vh;
+        padding: 20px 0;
+    }
+
+    /* Стеклянная карточка формы */
+    .auth-card {
+        background: rgba(15, 23, 42, 0.65);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 24px;
+        padding: 40px;
+        width: 100%;
+        max-width: 450px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Заголовок формы */
+    .auth-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 30px;
+        text-align: center;
+        background: linear-gradient(135deg, #818cf8, #c084fc);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: 1px;
+    }
+
+    /* Автоматическая стилизация полей ввода Django через {{ form.as_p }} */
+    .auth-card p {
+        margin-bottom: 20px;
+    }
+
+    .auth-card label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: #94a3b8;
+        font-size: 0.95rem;
+    }
+
+    .auth-card input {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        color: white;
+        padding: 12px 16px;
+        outline: none;
+        transition: .3s;
+    }
+
+    .auth-card input:focus {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: #818cf8;
+        box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+    }
+
+    /* Текст ошибок/помощи */
+    .auth-card .errorlist {
+        font-size: 0.85rem;
+        color: #ef4444;
+        margin-top: 5px;
+        list-style-type: none;
+        padding-left: 0;
+    }
+
+    /* Градиентная кнопка */
+    .btn-submit {
+        width: 100%;
+        border: none;
+        border-radius: 12px;
+        padding: 14px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        color: white;
+        transition: .3s;
+        margin-top: 10px;
+        margin-bottom: 20px;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+    }
+
+    /* Блок ссылки на регистрацию */
+    .register-redirect {
+        text-align: center;
+        color: #64748b;
+        font-size: 0.9rem;
+    }
+
+    .register-link {
+        color: #818cf8;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .register-link:hover {
+        color: #c084fc;
+        text-shadow: 0 0 8px rgba(192, 132, 252, 0.4);
+    }
+</style>
+
+<div class="auth-container">
+    <div class="auth-card">
+        <h3 class="auth-title">LOGIN</h3>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="btn-submit">Sign In</button>
+
+            <div class="register-redirect">
+                Agar ro'yxatdan o'tmagan bo'lsangiz,
+                <a class="register-link" href="{% url 'register' %}">Register</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

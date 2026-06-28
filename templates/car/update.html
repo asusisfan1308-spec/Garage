@@ -1,0 +1,269 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{
+    --bg:#0f172a;
+    --card:#111827;
+    --card-hover:#1e293b;
+    --text:#f8fafc;
+    --muted:#94a3b8;
+    --accent:#6366f1;
+    --accent2:#14b8a6;
+    --danger:#ef4444;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+/* Фон */
+.bg-grid{
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size:40px 40px;
+}
+
+.bg-blur{
+    position:fixed;
+    width:700px; /* Увеличено */
+    height:700px; /* Увеличено */
+    background:
+    radial-gradient(circle,
+    rgba(99,102,241,.18),
+    transparent 70%);
+    top:-200px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:-1;
+}
+
+/* Контейнер */
+.container{
+    width:92%;
+    max-width:750px; /* Увеличено с 600px для большей солидности */
+    margin:90px auto; /* Увеличен отступ сверху */
+}
+
+/* Header */
+.hero{
+    text-align:center;
+    margin-bottom:50px; /* Увеличено */
+}
+
+.title{
+    font-size:64px; /* Увеличено с 54px */
+    font-weight:800;
+    letter-spacing:-2px;
+    background:
+    linear-gradient(
+    135deg,
+    #ffffff,
+    #cbd5e1);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.subtitle{
+    color:var(--muted);
+    font-size:19px; /* Увеличено с 16px */
+    margin-top:12px;
+}
+
+/* Карточка формы */
+.form-card {
+    position:relative;
+    padding:50px; /* Увеличено с 40px */
+    background:rgba(17,24,39,.9);
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:28px; /* Чуть больше скругление */
+    backdrop-filter:blur(10px);
+    box-shadow: 0 25px 60px rgba(0,0,0,.45);
+    overflow:hidden;
+}
+
+.form-card::before{
+    content:'';
+    position:absolute;
+    left:0;
+    top:0;
+    width:100%;
+    height:5px; /* Увеличено толщину полоски */
+    background:
+    linear-gradient(
+    90deg,
+    var(--accent),
+    var(--accent2));
+}
+
+/* Стилизация Django Form Fields ({{ form.as_p }}) */
+.form-card p {
+    margin-bottom: 30px; /* Увеличено расстояние между полями */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-card label {
+    color: var(--text);
+    font-size: 16px; /* Увеличено с 14px */
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Автоматическая стилизация элементов ввода */
+.form-card input[type="text"],
+.form-card input[type="number"],
+.form-card input[type="email"],
+.form-card input[type="password"],
+.form-card select,
+.form-card textarea {
+    width: 100%;
+    padding: 18px 22px; /* Увеличено (было 14px 18px) — инпуты стали массивнее */
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px; /* Увеличено с 12px */
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 17px; /* Увеличено с 15px текст внутри инпутов */
+    transition: 0.3s ease;
+    outline: none;
+}
+
+.form-card input:focus,
+.form-card select:focus,
+.form-card textarea:focus {
+    border-color: var(--accent);
+    background: rgba(15, 23, 42, 0.9);
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+}
+
+/* Хелперы и ошибки Django форм */
+.helptext {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.errorlist {
+    list-style: none;
+    color: var(--danger);
+    font-size: 14px;
+    margin-bottom: 12px;
+    padding: 0;
+}
+
+/* Действия формы */
+.form-actions {
+    display: flex;
+    gap: 18px; /* Увеличен зазор между кнопками */
+    margin-top: 40px; /* Увеличен отступ сверху */
+}
+
+.btn{
+    flex: 1;
+    text-align: center;
+    text-decoration:none;
+    padding: 18px 28px; /* Сделал кнопки крупнее и выше */
+    border-radius:14px;
+    font-size:17px; /* Увеличен шрифт кнопок */
+    font-weight:600;
+    transition:.3s;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-save{
+    background:
+    linear-gradient(
+    135deg,
+    #6366f1,
+    #4f46e5);
+    color:white;
+    box-shadow: 0 4px 25px rgba(99, 102, 241, 0.25);
+}
+
+.btn-save:hover{
+    transform:translateY(-2px);
+    box-shadow: 0 6px 30px rgba(99, 102, 241, 0.35);
+}
+
+.btn-cancel {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--muted);
+}
+
+.btn-cancel:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+}
+
+/* Адаптивность */
+@media(max-width:768px){
+    .title{
+        font-size:46px;
+    }
+    .container{
+        margin:50px auto;
+        width: 94%;
+    }
+    .form-card {
+        padding: 30px;
+    }
+    .form-actions {
+        flex-direction: column-reverse;
+        gap: 12px;
+    }
+}
+</style>
+
+<div class="bg-grid"></div>
+<div class="bg-blur"></div>
+
+<div class="container">
+
+    <div class="hero">
+        <h1 class="title">Update Car</h1>
+        <p class="subtitle">
+            Modify vehicle specifications and properties
+        </p>
+    </div>
+
+    <div class="form-card">
+        <form method="post">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div class="form-actions">
+                <a href="javascript:history.back()" class="btn btn-cancel">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn btn-save">
+                    Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}
