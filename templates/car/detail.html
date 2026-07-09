@@ -152,6 +152,7 @@
     display:flex;
     gap:12px;
     margin-top:35px;
+    align-items: center; /* Выравнивание кнопок по центру строки */
 }
 
 .btn{
@@ -164,11 +165,20 @@
     font-weight:600;
 
     transition:.3s;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 16px;
 }
 
 .btn-back{
     background:rgba(255,255,255,.05);
     color:#cbd5e1;
+    border: none;
 }
 
 .btn-edit{
@@ -179,12 +189,42 @@
     #4f46e5);
 
     color:white;
+    border: none;
 }
 
 .btn-delete{
     background:rgba(239,68,68,.1);
     border:1px solid rgba(239,68,68,.2);
     color:#f87171;
+}
+
+/* ФОРМА ЛАЙКА ОТБРОШЕНА В САМЫЙ ПРАВЫЙ КРАЙ */
+.like-form {
+    margin: 0;
+    padding: 0;
+    margin-left: auto; /* Двигает элемент максимально вправо внутри flex-контейнера */
+    display: inline-block;
+}
+
+.btn-like {
+    background: rgba(244, 63, 94, 0.1);
+    border: 1px solid rgba(244, 63, 94, 0.2);
+    color: #f43f5e;
+}
+
+.btn-like.liked {
+    background: rgba(244, 63, 94, 0.25);
+    border-color: rgba(244, 63, 94, 0.4);
+    color: #ff4b6e;
+    box-shadow: 0 0 15px rgba(244, 63, 94, 0.15);
+}
+
+.like-count {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #fda4af;
 }
 
 .btn:hover{
@@ -203,6 +243,16 @@
 
     .actions{
         flex-direction:column;
+        align-items: stretch;
+    }
+
+    .like-form {
+        margin-left: 0; /* Сбрасываем правый отступ на мобилках */
+        width: 100%;
+    }
+
+    .btn-like {
+        width: 100%;
     }
 
     .car-image-wrapper {
@@ -236,7 +286,6 @@
 
         <div class="book-body">
 
-            <!-- ДОБАВЛЕННЫЙ БЛОК: Вывод фотографии машины -->
             <div class="car-image-wrapper">
                 {% if car.image %}
                     <img src="{{ car.image.url }}" alt="{{ car.brand }} {{ car.model }}" class="car-detail-image">
@@ -294,6 +343,19 @@
                 <a href="{% url 'delete-car' car.pk %}" class="btn btn-delete">
                     Delete
                 </a>
+
+                <form method="post" action="{% url 'like_car' car.id %}" class="like-form">
+                    {% csrf_token %}
+                    {% if user in car.likes.all %}
+                        <button type="submit" class="btn btn-like liked">
+                            ❤️ Liked <span class="like-count">{{ car.likes.count }}</span>
+                        </button>
+                    {% else %}
+                        <button type="submit" class="btn btn-like">
+                            🤍 Like <span class="like-count">{{ car.likes.count }}</span>
+                        </button>
+                    {% endif %}
+                </form>
 
             </div>
 

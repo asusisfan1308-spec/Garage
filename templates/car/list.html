@@ -6,14 +6,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --bg: #0b0f19;
-    --card-bg: #111625;
-    --text-main: #ffffff;
-    --text-muted: #6b7280;
-    --btn-blue: #4f46e5;
-    --btn-delete: #2d1f24;
-    --text-delete: #ef4444;
-    --border-color: rgba(255, 255, 255, 0.05);
+    --bg: #0A192F;             /* Deep bluish */
+    --card-bg: #10252F;        /* Вспомогательный Deep bluish для карточек */
+    --text-main: #FFFDD0;      /* Cream */
+    --text-muted: #8FAB8F;     /* Laurel green */
+    --btn-blue: #4A7C59;       /* Moderate green */
+    --btn-delete: #142a35;     /* Более темный Deep bluish под кнопку удаления */
+    --text-delete: #8FAB8F;    /* Laurel green для текста удаления в общей стилистике */
+    --border-color: rgba(143, 171, 143, 0.15); /* Laurel green граница */
 }
 
 * {
@@ -35,8 +35,8 @@ body {
     inset: 0;
     z-index: -2;
     background-image:
-    linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+    linear-gradient(rgba(143, 171, 143, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(143, 171, 143, 0.02) 1px, transparent 1px);
     background-size: 40px 40px;
 }
 
@@ -44,7 +44,7 @@ body {
     position: fixed;
     width: 600px;
     height: 600px;
-    background: radial-gradient(circle, rgba(99,102,241,.1), transparent 70%);
+    background: radial-gradient(circle, rgba(74, 124, 89, 0.12), transparent 70%); /* Вспышка Moderate green */
     top: -150px;
     left: 50%;
     transform: translateX(-50%);
@@ -68,7 +68,7 @@ body {
     font-size: 64px;
     font-weight: 800;
     letter-spacing: -2px;
-    background: linear-gradient(135deg, #ffffff, #cbd5e1);
+    background: linear-gradient(135deg, #FFFDD0, #8FAB8F); /* Cream -> Laurel green */
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -87,12 +87,13 @@ body {
 }
 
 .stat-card {
-    background: rgba(17, 24, 39, 0.95);
+    background: rgba(16, 37, 47, 0.85); /* Карточка на базе Deep bluish */
     padding: 20px 40px;
     border-radius: 20px;
     border: 1px solid var(--border-color);
     text-align: center;
     backdrop-filter: blur(10px);
+    box-shadow: 0 15px 35px rgba(10, 25, 47, 0.4);
 }
 
 .stat-card span {
@@ -106,6 +107,7 @@ body {
     font-size: 38px;
     margin-top: 6px;
     font-weight: 700;
+    color: #FFFDD0; /* Cream */
 }
 
 /* Сетка: ровно 3 машины в ряд */
@@ -129,8 +131,8 @@ body {
 
 .car-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-    border-color: rgba(99, 102, 241, 0.2);
+    box-shadow: 0 20px 40px rgba(10, 25, 47, 0.5);
+    border-color: rgba(74, 124, 89, 0.3); /* Подсветка Moderate green */
 }
 
 /* Блок с картинкой */
@@ -138,7 +140,7 @@ body {
     position: relative;
     width: 100%;
     height: 250px;
-    background: #161c2e;
+    background: #071222; /* Темная подложка Deep bluish */
 }
 
 .car-image {
@@ -158,7 +160,7 @@ body {
     font-size: 14px;
     font-weight: 500;
     letter-spacing: 0.5px;
-    background: #141929;
+    background: #071222;
 }
 
 /* Внутренний контент карточки */
@@ -193,7 +195,7 @@ body {
 }
 
 .car-title a:hover {
-    color: #a5b4fc;
+    color: #8FAB8F; /* Наведение Laurel green */
 }
 
 /* Характеристики */
@@ -203,7 +205,7 @@ body {
     gap: 24px;
     font-size: 13px;
     margin-bottom: 24px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid rgba(143, 171, 143, 0.08);
     padding-bottom: 18px;
 }
 
@@ -239,24 +241,25 @@ body {
 .mini-car-icon {
     width: 34px;
     height: 34px;
-    background: #171e31;
+    background: #071222; /* На базе Deep bluish */
     border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
+    border: 1px solid rgba(143, 171, 143, 0.1);
 }
 
 .mini-car-icon svg {
     width: 16px;
     height: 16px;
-    stroke: #6366f1;
+    stroke: #4A7C59; /* Moderate green */
     fill: none;
     stroke-width: 2;
 }
 
 .car-date-badge {
     font-size: 12px;
-    color: #6366f1;
+    color: #4A7C59; /* Moderate green */
     font-weight: 500;
 }
 
@@ -277,22 +280,23 @@ body {
 
 .btn-edit-blue {
     background: var(--btn-blue);
-    color: white;
+    color: #FFFDD0; /* Cream */
 }
 
 .btn-edit-blue:hover {
-    background: #4338ca;
+    background: #386144; /* Более темный Moderate green */
     transform: translateY(-1px);
 }
 
 .btn-delete-dark {
     background: var(--btn-delete);
     color: var(--text-delete);
-    border: 1px solid rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(143, 171, 143, 0.15);
 }
 
 .btn-delete-dark:hover {
-    background: #3e1f24;
+    background: rgba(143, 171, 143, 0.1);
+    color: #FFFDD0; /* Текст становится Cream */
     transform: translateY(-1px);
 }
 

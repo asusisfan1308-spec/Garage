@@ -146,7 +146,7 @@
             <ul class="navbar-nav ms-auto">
                 {% if request.user.is_authenticated %}
                     <li class="nav-item">
-                        <a class="nav-link text-info-neon" href="{% url 'create-car' %}">Create Car</a>
+                        <a class="nav-link text-info-neon" href="{% url 'create-car' %}">Add Car</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link text-light" href="{% url 'profile' %}">
@@ -156,6 +156,11 @@
                     <li class="nav-item">
                         <a class="nav-link text-warning-neon" href="{% url 'logout' %}">
                             Logout
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-warning-neon" href="{% url 'profile_like' %}">
+                            Profile_like
                         </a>
                     </li>
                 {% else %}

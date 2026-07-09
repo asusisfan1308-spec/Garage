@@ -1,4 +1,9 @@
-from django.shortcuts import render, redirect
+from gc import get_objects
+
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import render, redirect, get_object_or_404
+
+from accounts.views import login_view
 from car.forms import CarForm
 from .models import Car
 from django import forms
@@ -56,3 +61,22 @@ def get_cars(request,pk):
         'car':car
     }
     return render(request,'car/detail.html',context)
+
+
+@login_required
+def like_car(request,pk):
+    car = get_object_or_404(Car, pk=pk)
+    if request.user in car.likes.all():
+        car.likes.remove(request.user)
+    else:
+        car.likes.add(request.user)
+    return redirect('detail-cars', pk=pk)
+
+
+
+
+
+@login_required
+def profile(request):
+    liked_cars=request.user.liked_cars.all()
+    return render(request,'accounts/like_profile.html',{'liked_cars':liked_cars})
