@@ -10,7 +10,4 @@ urlpatterns=[
     path('logout/',views.logout_view,name='logout'),
     path('profile/',views.get_profile,name='profile'),
     path('profile/edit/',views.edit_profile,name='edit-profile'),
-    path('send/email/', TemplateView.as_view(), name='edit-profile'),
-    path('profile/edit/', views.edit_profile, name='edit-profile'),
-
 ]

@@ -145,42 +145,30 @@
 
     <div class="news-grid">
 
-        {% for new in news %}
+        {% for cars in cars %}
 
         <div class="news-card">
-
             <div class="card-top"></div>
-
             <div class="card-body">
-
                 <span class="card-id">
-                    #{{ new.id }}
+                    #{{ car.id }}
                 </span>
-
                 <h2 class="card-title">
-                    {{ new.title }}
+                    {{ car.brand }}
                 </h2>
-
                 <p class="card-content">
-                    {{ new.content|truncatewords:25 }}
+                    {{ car.model }}
                 </p>
-
                 <div class="card-footer">
-
                     <span class="card-date">
-                        {{ new.created_at }}
+                        {{ car.color }}
                     </span>
-
                     <a href="#" class="read-btn">
                         Read More
                     </a>
-
                 </div>
-
             </div>
-
         </div>
-
         {% endfor %}
 
     </div>

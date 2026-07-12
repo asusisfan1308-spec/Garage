@@ -11,9 +11,9 @@ from django import forms
 # from .forms import CarForm
 
 def get_car(request):
-    cars = Car.objects.all().order_by('id')
+    cars = Car.objects.all()
     context = {'cars': cars}
-    return render(request, 'car/list.html', context)
+    return render(request, 'page/list.html', context)
 def create_car(request):
     if request.method == 'POST':
         # Обязательно добавляем request.FILES вторым аргументом

@@ -142,25 +142,25 @@
                     <a class="nav-link" href="{% url 'site' %}">Home</a>
                 </li>
             </ul>
-
             <ul class="navbar-nav ms-auto">
                 {% if request.user.is_authenticated %}
                     <li class="nav-item">
-                        <a class="nav-link text-info-neon" href="{% url 'create-car' %}">Add Car</a>
+                        <a class="nav-link text-info-neon" href="{% url 'create-car' %}">+ Create Car</a>
                     </li>
+
+
+
                     <li class="nav-item">
                         <a class="nav-link text-light" href="{% url 'profile' %}">
-                            Profile: <strong>{{ request.user.username }}</strong>
+                            👋 Profile: <strong>{{ request.user.username }}</strong>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link text-warning-neon" href="{% url 'logout' %}">
                             Logout
                         </a>
-                    </li>
-                    <li class="nav-item">
                         <a class="nav-link text-warning-neon" href="{% url 'profile_like' %}">
-                            Profile_like
+                            Profile like
                         </a>
                     </li>
                 {% else %}
@@ -188,7 +188,7 @@
 </main>
 
 <footer>
-    © 2026 • Designed with ❤️ using Django & Bootstrap
+    🛡️ Sayt muhofaza qilingan !!!
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
