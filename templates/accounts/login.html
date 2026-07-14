@@ -99,6 +99,7 @@
         text-align: center;
         color: #64748b;
         font-size: 0.9rem;
+        margin-bottom: 12px;
     }
 
     .register-link {
@@ -111,6 +112,34 @@
     .register-link:hover {
         color: #c084fc;
         text-shadow: 0 0 8px rgba(192, 132, 252, 0.4);
+    }
+
+    /* Блок и кнопка «Забыли пароль» (заметная версия) */
+    .forgot-password-wrapper {
+        text-align: center;
+        margin-top: 10px; /* Отступ от блока регистрации */
+    }
+
+    .forgot-password-link {
+        display: inline-block;
+        color: #94a3b8; /* Более светлый серый для контраста */
+        font-size: 0.85rem;
+        text-decoration: none;
+        font-weight: 500;
+        transition: .3s;
+        padding: 8px 16px; /* Больше отступы */
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.04); /* Полупрозрачный фон */
+        border: 1px solid rgba(255, 255, 255, 0.15); /* Четкая рамка */
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Легкая тень */
+    }
+
+    .forgot-password-link:hover {
+        color: #c084fc; /* Цвет текста при наведении из градиента заголовка */
+        border-color: rgba(192, 132, 252, 0.5); /* Рамка в цвет заголовка */
+        background: rgba(192, 132, 252, 0.1); /* Фон в цвет заголовка */
+        text-shadow: 0 0 10px rgba(192, 132, 252, 0.6); /* Сильное неоновое свечение текста */
+        box-shadow: 0 5px 15px rgba(192, 132, 252, 0.3); /* Сильное свечение кнопки */
     }
 </style>
 
@@ -125,7 +154,11 @@
             <button type="submit" class="btn-submit">Sign In</button>
 
             <div class="register-redirect">
-Don't have an account?                <a class="register-link" href="{% url 'register' %}">Register</a>
+                Don't have an account? <a class="register-link" href="{% url 'register' %}">Register</a>
+            </div>
+
+            <div class="forgot-password-wrapper">
+                <a class="forgot-password-link" href="{% url 'resset' %}">Forgot password?</a>
             </div>
         </form>
     </div>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Successful</title>
+    <style>
+        /* Базовый тёмный фон для страницы */
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0b0f19;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #ffffff;
+        }
+
+        /* Стеклянная карточка контейнера */
+        .container {
+            width: 100%;
+            max-width: 550px;
+            margin: 30px 20px;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Шапка с фирменным градиентом */
+        .header {
+            text-align: center;
+            padding: 35px 25px 15px 25px;
+        }
+
+        .header h2 {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+
+        /* Контентная область */
+        .content {
+            padding: 20px 40px 40px 40px;
+            text-align: center;
+            color: #94a3b8;
+            line-height: 1.8;
+        }
+
+        /* Приветствие пользователя */
+        .content h3 {
+            color: #ffffff;
+            font-size: 1.4rem;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        /* Стилизация кода авторизации */
+        .auth-code {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #818cf8;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        /* Градиентная кнопка перехода */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white !important;
+            text-decoration: none;
+            padding: 14px 30px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-top: 25px;
+            transition: .3s;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        /* Подвал карточки */
+        .footer {
+            background: rgba(255, 255, 255, 0.02);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h2>Login Successful 🎉</h2>
+    </div>
+
+    <div class="content">
+        <p class="auth-code">{{ code }}</p>
+
+        <h3>Hello {{ user.first_name }}!</h3>
+
+        <p>
+            You have successfully logged into your account.
+        </p>
+
+        <p>
+            If this wasn't you, please change your password immediately.
+        </p>
+
+        <a href="{{ account_url }}" class="btn">
+            My Account
+        </a>
+    </div>
+
+    <div class="footer">
+        © 2026 Library System
+    </div>
+
+</div>
+
+</body>
+</html>

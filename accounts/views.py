@@ -6,7 +6,13 @@ from django.core.mail import send_mail
 from django.shortcuts import render, redirect
 
 from accounts.forms import RegistrationForm, LoginForm, ProfileForm
-from accounts.models import Profile, CustomUser
+from accounts.models import Profile, CustomUser, Code
+from .forms import RessetPasswordForm
+from .utils import send_login_email
+from .forms import DonePasswordForm
+import datetime
+from django.utils import timezone
+from datetime import datetime
 
 
 # Create your views here.
@@ -96,6 +102,47 @@ def edit_profile(request):
 
 
 
+def send_email_code(request):
+
+    if request.method=='POST':
+        print('nima')
+        form=RessetPasswordForm(request.POST)
+        if form.is_valid():
+            user=CustomUser.objects.get(username=form.cleaned_data.get('username'),email=form.cleaned_data.get('email'))
+            print(user)
+            if user:
+                code=Code.objects.create(user=user)
+                send_login_email(user,code.code)
+                print('salom',user.username)
+                return redirect("send")
+    else:
+        form=RessetPasswordForm()
+    return render(request,"accounts/resset_password.html",{'form':form})
+
+
+
+def done_password(request):
+    username = request.GET.get("name", "").rstrip("/")
+    print(username)
+    if request.method=='POST':
+        form=DonePasswordForm(request.POST)
+        if form.is_valid():
+            password=form.cleaned_data.get('new_password')
+            code=form.cleaned_data.get('code')
+            user=CustomUser.objects.get(username=username)
+            if user:
+                code_user=Code.objects.filter(user=user,code=code,expire_time__gt=datetime.now()).first()   # 18:22 18:21
+                if code_user:
+                    user.set_password(password)
+                    user.save()
+                    login(request, user)
+                    return redirect('list')
+                else:
+                    return redirect('login')
+    else:
+
+        form=DonePasswordForm()
+    return render(request,'accounts/dane.html',{'form':form })
 
 
 
