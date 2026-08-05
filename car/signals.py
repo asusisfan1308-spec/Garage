@@ -7,4 +7,4 @@ from car.models import Car
 def create_cars_with_slug(sender, instance,  **kwargs):
     if instance:
         instance.slug = slugify(instance.model)
-        instance.save()
+        #instance.save()

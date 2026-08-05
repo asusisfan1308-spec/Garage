@@ -79,7 +79,7 @@ WSGI_APPLICATION = 'config.wsgi.application'
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": "signals",
+        "NAME": "signals2",
         "USER": "postgres",
         "PASSWORD": "isfan_1308",
         "HOST": "127.0.0.1",

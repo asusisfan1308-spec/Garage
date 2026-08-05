@@ -353,10 +353,12 @@ body {
                 </div>
 
                 <h2 class="car-title">
-                    <a href="{% url 'detail-cars' car.pk %}">
+                    {% if car.slug %}
+                    <a href="{% url 'detail-cars' car.slug %}">
                         {{ car.brand }} {{ car.model }}
                     </a>
                 </h2>
+                    {% endif %}
 
                 <div class="car-specs-row">
                     <div class="spec-block">
@@ -387,7 +389,7 @@ body {
                     </div>
 
                     <div class="footer-actions">
-                        <a href="{% url 'update-car' car.pk %}" class="btn-action btn-edit-blue">
+                        <a href="{% url 'update-car' car.slug %}" class="btn-action btn-edit-blue">
                             Edit
                         </a>
                         <a href="{% url 'delete-car' car.pk %}" class="btn-action btn-delete-dark">
