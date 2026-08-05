@@ -5,7 +5,6 @@ from .models import Car
 class CarForm(forms.ModelForm):
     class Meta:
         model = Car
-        # Добавили 'image' в список полей
         fields = ['brand', 'model', 'year', 'color', 'price', 'mileage', 'image']
 
         widgets = {
@@ -15,6 +14,5 @@ class CarForm(forms.ModelForm):
             'color': forms.TextInput(attrs={'class': 'form-control'}),
             'price': forms.TextInput(attrs={'class': 'form-control'}),
             'mileage': forms.TextInput(attrs={'class': 'form-control'}),
-            # Виджет для красивого отображения поля выбора файла
             'image': forms.ClearableFileInput(attrs={'class': 'form-control'}),
         }

@@ -13,11 +13,9 @@ class RegistrationForm(forms.ModelForm):
             'password'
         ]
 
-
     def save(self, commit = True,**kwargs):
         return CustomUser.objects.create_user(
             username=self.cleaned_data.get('username'),
-
             email=self.cleaned_data.get('email'),
             phone=self.cleaned_data.get('phone'),
             password=self.cleaned_data.get('password')

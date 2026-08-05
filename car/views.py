@@ -14,6 +14,8 @@ def get_car(request):
     cars = Car.objects.all()
     context = {'cars': cars}
     return render(request, 'page/list.html', context)
+
+
 def create_car(request):
     if request.method == 'POST':
         # Обязательно добавляем request.FILES вторым аргументом
@@ -55,8 +57,8 @@ def delete_car(request,pk):
 
 
 
-def get_cars(request,pk):
-    car=Car.objects.get(pk=pk)
+def get_cars(request,slug):
+    car=Car.objects.get(slug=slug)
     context={
         'car':car
     }
@@ -80,3 +82,7 @@ def like_car(request,pk):
 def profile(request):
     liked_cars=request.user.liked_cars.all()
     return render(request,'accounts/like_profile.html',{'liked_cars':liked_cars})
+
+
+
+

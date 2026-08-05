@@ -6,6 +6,7 @@ from accounts.models import CustomUser
 
 class Car(models.Model):
     brand = models.CharField(max_length=100)  # Chevrolet, BMW
+    slug = models.SlugField(unique=True)
     model = models.CharField(max_length=100)  # Malibu, X5
     year = models.PositiveIntegerField()  # 2024
     color = models.CharField(max_length=50)  # Black, White
